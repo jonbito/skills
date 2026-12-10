@@ -8,6 +8,8 @@
     "./skills/engineering/spec-plan",
     "./skills/engineering/spec-implement",
     "./skills/engineering/spec-to-jira",
+    "./skills/engineering/spec-to-github",
+    "./skills/engineering/spec-to-gitlab",
     "./skills/productivity/caveman",
     "./skills/productivity/write-a-skill"
   ]

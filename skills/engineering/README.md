@@ -7,6 +7,8 @@
 - [spec-plan](spec-plan/SKILL.md) - Propose, clarify, and document a change in one resumable workflow.
 - [spec-implement](spec-implement/SKILL.md) - Implement a documented change and resume from verified checklist progress.
 - [spec-to-jira](spec-to-jira/SKILL.md) - Turn approved OpenSpec requirements into Jira Cloud issues.
+- [spec-to-github](spec-to-github/SKILL.md) - Turn approved OpenSpec requirements into GitHub repository issues.
+- [spec-to-gitlab](spec-to-gitlab/SKILL.md) - Turn approved OpenSpec requirements into GitLab project issues.
 
 Start with `spec-plan <description or story>` or resume with `spec-plan <change-id>`. Once the handoff is ready, invoke `spec-implement <change-id>` separately to execute it.
 

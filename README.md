@@ -82,6 +82,32 @@ contents, then explicitly approve all or a subset. The skill doesn't set Jira
 labels. It flags same-title issues for review but doesn't automatically skip
 them; check these matches before approving a rerun.
 
+### Publish requirements to GitHub or GitLab
+
+Run one of these commands with a single OpenSpec Markdown file:
+
+```text
+/skill:spec-to-github spec/changes/export-invoices/specs/invoices/spec.md
+/skill:spec-to-gitlab spec/changes/export-invoices/specs/invoices/spec.md
+```
+
+Use an already-authenticated `gh` or `glab` CLI with permission to list and
+create issues. The skills support GitHub.com and GitLab.com as well as
+compatible enterprise hosts already configured in the matching CLI.
+
+To name the destination, use `--repo OWNER/REPO` for GitHub or
+`--project GROUP/SUBGROUP/PROJECT` for GitLab. On an enterprise host, pass the
+full HTTPS repository or project URL. If no destination is supplied, the
+skill suggests one only when matching Git remotes identify a single repository
+or project; otherwise it asks.
+
+Review the destination and exact issue contents, then explicitly approve all
+or specify selection IDs. Same-title issues, including closed ones, are
+flagged as possible duplicates, not automatically skipped. An empty lookup
+doesn't prove a requirement was never published. To create a flagged
+candidate, explicitly approve its ID or approve all including flagged
+candidates. Publishing is separate from planning and implementation.
+
 ## Engineering
 
 - [code-review](skills/engineering/code-review/SKILL.md) - Review changes against repository standards and the originating spec using parallel review passes.
@@ -91,6 +117,8 @@ them; check these matches before approving a rerun.
 - [spec-plan](skills/engineering/spec-plan/SKILL.md) - Propose, clarify, and document a change in one resumable workflow.
 - [spec-implement](skills/engineering/spec-implement/SKILL.md) - Implement a documented change and resume from verified checklist progress.
 - [spec-to-jira](skills/engineering/spec-to-jira/SKILL.md) - Turn approved OpenSpec requirements into Jira Cloud issues.
+- [spec-to-github](skills/engineering/spec-to-github/SKILL.md) - Turn approved OpenSpec requirements into GitHub repository issues.
+- [spec-to-gitlab](skills/engineering/spec-to-gitlab/SKILL.md) - Turn approved OpenSpec requirements into GitLab project issues.
 
 ## Productivity
 
