@@ -7,6 +7,7 @@
     "./skills/engineering/spec-baseline",
     "./skills/engineering/spec-plan",
     "./skills/engineering/spec-implement",
+    "./skills/engineering/spec-to-jira",
     "./skills/productivity/caveman",
     "./skills/productivity/write-a-skill"
   ]

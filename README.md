@@ -70,6 +70,18 @@ starting later tasks. Invoke it with the same change ID to resume.
 `spec-plan` stops at the handoff. Only `spec-implement` executes tasks and
 records implementation progress. Neither skill requires a separate spec workflow CLI.
 
+### Publish requirements to Jira
+
+Invoke `/skill:spec-to-jira spec/changes/export-invoices/specs/invoices/spec.md`
+to turn selected requirements from one OpenSpec Markdown file into Jira Cloud
+issues. This is separate from planning and implementation.
+
+Use a configured Atlassian Rovo MCP connection with permission to search and
+create issues in the destination project. Review the destination and ticket
+contents, then explicitly approve all or a subset. The skill doesn't set Jira
+labels. It flags same-title issues for review but doesn't automatically skip
+them; check these matches before approving a rerun.
+
 ## Engineering
 
 - [code-review](skills/engineering/code-review/SKILL.md) - Review changes against repository standards and the originating spec using parallel review passes.
@@ -78,6 +90,7 @@ records implementation progress. Neither skill requires a separate spec workflow
 - [spec-baseline](skills/engineering/spec-baseline/SKILL.md) - Document an existing project's domain language, architecture, and durable decisions.
 - [spec-plan](skills/engineering/spec-plan/SKILL.md) - Propose, clarify, and document a change in one resumable workflow.
 - [spec-implement](skills/engineering/spec-implement/SKILL.md) - Implement a documented change and resume from verified checklist progress.
+- [spec-to-jira](skills/engineering/spec-to-jira/SKILL.md) - Turn approved OpenSpec requirements into Jira Cloud issues.
 
 ## Productivity
 
