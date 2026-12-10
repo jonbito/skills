@@ -41,37 +41,43 @@ maintains shared docs: a root `GLOSSARY.md`, an architecture overview under
 `docs/`, and ADRs under `docs/adr/` when their rationale is known. It follows
 existing documentation conventions and doesn't write anything under `spec/`.
 
-### Propose a change
+### Plan a change
 
-Start in the project you want to change. Invoke `spec-propose` and describe the
-change in chat, or supply a user story as a file or attachment. The agent writes
-the proposal; you don't need to prepare one or use a particular filename.
+Start in the project you want to change:
+`/skill:spec-plan Add PDF invoice downloads for account admins.`
+You can also supply a story as a file or attachment.
 
-1. **Propose** — `/skill:spec-propose Add PDF invoice downloads for account admins.`
-   The agent writes a Draft `spec/changes/<change-id>/proposal.md` with scope,
-   impact, and open questions. It gives you the change ID for the next step.
-2. **Clarify** — `/skill:spec-clarify export-invoices` (use your change ID).
-   Answer the agent's questions about scope and expected behavior. It records
-   decisions in the proposal and marks it `Clarified` only after you confirm
-   the recap. If the recap includes edits to the shared glossary or an
-   architecture decision record (ADR), it makes only the edits you approve.
-3. **Document** — `/skill:spec-document export-invoices`.
-   The agent turns the clarified proposal into requirements under `specs/` for
-   behavior changes, a `design.md` when needed, and an unchecked `tasks.md`
-   checklist with verification steps. These files go in the change directory.
+The skill writes a Draft `spec/changes/<change-id>/proposal.md` and asks up
+to three material questions per round. Your answers update the proposal and
+shape the next round; follow-ups wait until the decisions they depend on are
+settled. The skill waits for you to confirm the recap and applies only glossary
+or architecture decision record (ADR) edits you approve.
+After confirmation it writes requirement deltas for behavior changes,
+`design.md` when needed, and an unchecked `tasks.md` in the change directory.
+You don't need to invoke a new command between these steps.
 
-You can resume in a fresh session with the change ID. The workflow stops at
-the documentation handoff: it doesn't run the tasks, edit application code,
-or require the OpenSpec CLI.
+Resume a saved change with `/skill:spec-plan export-invoices` (use your change
+ID) or pass the exact proposal path. A confirmed change resumes at documentation
+without reopening settled decisions unless new information changes the scope.
+
+### Implement a documented change
+
+Invoke `/skill:spec-implement export-invoices` once the handoff is ready.
+It works through `tasks.md` in order, checking off each task only after
+verification passes. If a task is blocked or unverified, it stops before
+starting later tasks. Invoke it with the same change ID to resume.
+
+`spec-plan` stops at the handoff. Only `spec-implement` executes tasks and
+records implementation progress. Neither skill requires a separate spec workflow CLI.
 
 ## Engineering
 
 - [code-review](skills/engineering/code-review/SKILL.md) - Review changes against repository standards and the originating spec using parallel review passes.
 - [commit](skills/engineering/commit/SKILL.md) - Create or draft Conventional Commits messages for staged changes.
+- [research](skills/engineering/research/SKILL.md) - Investigate a question using primary sources and save cited findings in a Markdown file.
 - [spec-baseline](skills/engineering/spec-baseline/SKILL.md) - Document an existing project's domain language, architecture, and durable decisions.
-- [spec-propose](skills/engineering/spec-propose/SKILL.md) - Draft a change proposal from a description or user story.
-- [spec-clarify](skills/engineering/spec-clarify/SKILL.md) - Clarify a proposal and capture agreed project language and durable decisions.
-- [spec-document](skills/engineering/spec-document/SKILL.md) - Write requirements, design when needed, and an implementation checklist from an agreed proposal.
+- [spec-plan](skills/engineering/spec-plan/SKILL.md) - Propose, clarify, and document a change in one resumable workflow.
+- [spec-implement](skills/engineering/spec-implement/SKILL.md) - Implement a documented change and resume from verified checklist progress.
 
 ## Productivity
 

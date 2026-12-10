@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Examples: `spec-baseline` to review the project's shared docs; `spec-baseline reporting and billing boundaries` to focus that review.
 
-Use the target project's Git repository root, or its working directory if it is not a Git repo. Describe what exists today. Write only shared project documentation, not a catalog of capabilities or per-feature requirements. Use `spec-propose` for desired changes.
+Use the target project's Git repository root, or its working directory if it is not a Git repo. Describe what exists today. Write only shared project documentation, not a catalog of capabilities or per-feature requirements. Use `spec-plan` for desired changes.
 
 ## 1. Find the shared docs and evidence
 

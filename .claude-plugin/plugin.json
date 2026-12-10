@@ -3,10 +3,10 @@
   "skills": [
     "./skills/engineering/code-review",
     "./skills/engineering/commit",
+    "./skills/engineering/research",
     "./skills/engineering/spec-baseline",
-    "./skills/engineering/spec-propose",
-    "./skills/engineering/spec-clarify",
-    "./skills/engineering/spec-document",
+    "./skills/engineering/spec-plan",
+    "./skills/engineering/spec-implement",
     "./skills/productivity/caveman",
     "./skills/productivity/write-a-skill"
   ]
